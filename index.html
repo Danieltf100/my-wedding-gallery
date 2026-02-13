@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galeria de fotos de pré-wedding - Momentos especiais capturados com elegância">
+    <meta name="keywords" content="pré-wedding, casamento, fotografia, galeria">
+    <meta name="author" content="Pre-Wedding Gallery">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pre-Wedding Gallery">
+    <meta property="og:description" content="Galeria de fotos de pré-wedding - Momentos especiais">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <title>Pre-Wedding Gallery</title>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Carregando momentos especiais...</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Pre-Wedding</h1>
+            <div class="hero-subtitle">Momentos Eternos</div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Featured Carousel -->
+    <section class="featured-section">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <!-- Featured photos - seleção das melhores -->
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4056.JPG" alt="Pre-wedding photo 1">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4116.JPG" alt="Pre-wedding photo 2">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4172.JPG" alt="Pre-wedding photo 3">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4225.JPG" alt="Pre-wedding photo 4">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4286.JPG" alt="Pre-wedding photo 5">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4354.JPG" alt="Pre-wedding photo 6">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4394.JPG" alt="Pre-wedding photo 7">
+                </div>
+                <div class="swiper-slide">
+                    <img src="assets/my-pre-wedding/DSC_4446.JPG" alt="Pre-wedding photo 8">
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <!-- Main Gallery Grid -->
+    <section class="gallery-section">
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Grid items serão gerados dinamicamente via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" aria-label="Fechar">&times;</button>
+        <button class="lightbox-prev" aria-label="Anterior">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <button class="lightbox-next" aria-label="Próximo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-image">
+        </div>
+        <div class="lightbox-counter">
+            <span class="lightbox-current">1</span> / <span class="lightbox-total">71</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/gallery.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
