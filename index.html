@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Galeria de fotos de pré-wedding - Momentos especiais capturados com elegância">
-    <meta name="keywords" content="pré-wedding, casamento, fotografia, galeria">
-    <meta name="author" content="Pre-Wedding Gallery">
+    <meta name="description" content="Yasmin & Daniel - Galeria de fotos de pré-wedding - Momentos especiais capturados com elegância">
+    <meta name="keywords" content="Yasmin, Daniel, pré-wedding, casamento, fotografia, galeria">
+    <meta name="author" content="Yasmin & Daniel">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Pre-Wedding Gallery">
-    <meta property="og:description" content="Galeria de fotos de pré-wedding - Momentos especiais">
+    <meta property="og:title" content="Yasmin & Daniel - Pre-Wedding">
+    <meta property="og:description" content="Galeria de fotos de pré-wedding - Momentos especiais de Yasmin & Daniel">
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
@@ -20,13 +20,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
     
-    <title>Pre-Wedding Gallery</title>
+    <title>Yasmin & Daniel - Pre-Wedding</title>
 </head>
 <body>
     <!-- Loading Screen -->
@@ -40,8 +37,9 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Pre-Wedding</h1>
-            <div class="hero-subtitle">Momentos Eternos</div>
+            <h1 class="hero-title">Yasmin & Daniel</h1>
+            <div class="hero-subtitle">Nosso Pre-Wedding</div>
+            <button class="hero-cta" aria-label="Ver galeria de fotos">Ver Galeria</button>
         </div>
         <div class="scroll-indicator">
             <span class="scroll-text">Scroll</span>
@@ -49,74 +47,27 @@
         </div>
     </section>
 
-    <!-- Featured Carousel -->
-    <section class="featured-section">
-        <div class="swiper hero-swiper">
-            <div class="swiper-wrapper">
-                <!-- Featured photos - seleção das melhores -->
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4056.JPG" alt="Pre-wedding photo 1">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4116.JPG" alt="Pre-wedding photo 2">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4172.JPG" alt="Pre-wedding photo 3">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4225.JPG" alt="Pre-wedding photo 4">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4286.JPG" alt="Pre-wedding photo 5">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4354.JPG" alt="Pre-wedding photo 6">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4394.JPG" alt="Pre-wedding photo 7">
-                </div>
-                <div class="swiper-slide">
-                    <img src="assets/my-pre-wedding/DSC_4446.JPG" alt="Pre-wedding photo 8">
-                </div>
+    <!-- Horizontal Scroll Gallery (Apple Style) - Primeiras 10 fotos -->
+    <section class="horizontal-gallery-section">
+        <div class="horizontal-gallery-container">
+            <div class="horizontal-gallery-track" id="horizontalGalleryTrack">
+                <!-- Primeiras 10 fotos serão inseridas dinamicamente -->
             </div>
-            <div class="swiper-pagination"></div>
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
+        </div>
+        <div class="gallery-progress">
+            <div class="gallery-progress-bar"></div>
         </div>
     </section>
 
-    <!-- Main Gallery Grid -->
-    <section class="gallery-section">
-        <div class="gallery-grid" id="galleryGrid">
-            <!-- Grid items serão gerados dinamicamente via JavaScript -->
-        </div>
+    <!-- Parallax Storytelling Section - Restantes 61 fotos -->
+    <section class="parallax-storytelling-section" id="parallaxSection">
+        <!-- Conteúdo será gerado dinamicamente via JavaScript -->
     </section>
 
-    <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" aria-label="Fechar">&times;</button>
-        <button class="lightbox-prev" aria-label="Anterior">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-        </button>
-        <button class="lightbox-next" aria-label="Próximo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-        </button>
-        <div class="lightbox-content">
-            <img src="" alt="" class="lightbox-image">
-        </div>
-        <div class="lightbox-counter">
-            <span class="lightbox-current">1</span> / <span class="lightbox-total">71</span>
-        </div>
-    </div>
+    <!-- Fullscreen Slideshow -->
+    <!-- Estrutura será gerada dinamicamente via JavaScript (js/slideshow.js) -->
 
     <!-- Scripts -->
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
     <!-- Lenis Smooth Scroll -->
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
     
@@ -126,7 +77,9 @@
     
     <!-- Custom Scripts -->
     <script src="js/gallery.js"></script>
-    <script src="js/lightbox.js"></script>
+    <script src="js/slideshow.js"></script>
+    <script src="js/horizontal-gallery.js"></script>
+    <script src="js/parallax-storytelling.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

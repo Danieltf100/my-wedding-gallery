@@ -1,6 +1,6 @@
 /**
  * Gallery Module
- * Gerencia a galeria de fotos, lazy loading e geração dinâmica do grid
+ * Gerencia os dados da galeria de fotos
  */
 
 // Lista completa de todas as fotos
@@ -26,135 +26,16 @@ const photos = [
 ];
 
 /**
- * Gera o HTML do grid de fotos
- */
-function generateGalleryGrid() {
-    const galleryGrid = document.getElementById('galleryGrid');
-    
-    if (!galleryGrid) {
-        console.error('Gallery grid element not found');
-        return;
-    }
-    
-    photos.forEach((photo, index) => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item loaded'; // Adicionar 'loaded' imediatamente
-        galleryItem.dataset.index = index;
-        
-        const img = document.createElement('img');
-        // Carregar imagem diretamente sem lazy loading
-        img.src = `assets/my-pre-wedding/${photo}`;
-        img.alt = `Pre-wedding photo ${index + 1}`;
-        img.className = 'lazy-image loaded';
-        
-        galleryItem.appendChild(img);
-        galleryGrid.appendChild(galleryItem);
-    });
-    
-    console.log(`✅ Gallery grid generated with ${photos.length} photos`);
-}
-
-/**
- * Implementa lazy loading com Intersection Observer
- */
-function initLazyLoading() {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                const src = img.dataset.src;
-                
-                if (src) {
-                    // Criar nova imagem para pré-carregar
-                    const tempImg = new Image();
-                    tempImg.onload = () => {
-                        img.src = src;
-                        img.classList.add('loaded');
-                        
-                        // Animar o item da galeria
-                        const galleryItem = img.closest('.gallery-item');
-                        if (galleryItem) {
-                            galleryItem.classList.add('loaded');
-                        }
-                    };
-                    tempImg.onerror = () => {
-                        console.error(`Failed to load image: ${src}`);
-                        img.alt = 'Erro ao carregar imagem';
-                    };
-                    tempImg.src = src;
-                    
-                    observer.unobserve(img);
-                }
-            }
-        });
-    }, {
-        root: null,
-        rootMargin: '50px',
-        threshold: 0.01
-    });
-    
-    // Observar todas as imagens lazy
-    const lazyImages = document.querySelectorAll('.lazy-image');
-    lazyImages.forEach(img => imageObserver.observe(img));
-    
-    console.log(`✅ Lazy loading initialized for ${lazyImages.length} images`);
-}
-
-/**
- * Adiciona event listeners para abrir o lightbox
- */
-function initGalleryClickHandlers() {
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    
-    galleryItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const index = parseInt(item.dataset.index);
-            if (window.openLightbox) {
-                window.openLightbox(index);
-            }
-        });
-        
-        // Adicionar cursor pointer
-        item.style.cursor = 'pointer';
-    });
-    
-    console.log(`✅ Click handlers added to ${galleryItems.length} gallery items`);
-}
-
-/**
- * Retorna a lista de fotos (usado pelo lightbox)
+ * Retorna a lista de fotos
+ * @returns {Array<string>} Array com os nomes dos arquivos de fotos
  */
 function getPhotos() {
     return photos;
 }
 
-/**
- * Inicializa o módulo da galeria
- */
-function initGallery() {
-    console.log('🎨 Initializing gallery...');
-    
-    // Gerar grid
-    generateGalleryGrid();
-    
-    // Inicializar lazy loading
-    initLazyLoading();
-    
-    // Adicionar handlers de clique (após um pequeno delay para garantir que o lightbox está pronto)
-    setTimeout(() => {
-        initGalleryClickHandlers();
-    }, 100);
-}
-
-// Exportar funções para uso global
-window.initGallery = initGallery;
+// Exportar para uso global
 window.getPhotos = getPhotos;
 
-// Auto-inicializar quando o DOM estiver pronto
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initGallery);
-} else {
-    initGallery();
-}
+console.log(`📸 Gallery data loaded: ${photos.length} photos available`);
 
 // Made with Bob
